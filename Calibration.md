@@ -13,9 +13,11 @@ Presented first because it is often overlooked and always important. As a rule o
 | Pose sensor | Camera | [Hand-eye-calibration](https://github.com/ethz-asl/hand_eye_calibration) | A large range of rotations is needed for accurate results
 | Pose sensor | Pose Sensor | [Hand-eye-calibration](https://github.com/ethz-asl/hand_eye_calibration) | Uses the same pipeline as above, without image based target extraction
 | Pose sensor | 3D Lidar | [Lidar Align](https://github.com/ethz-asl/lidar_align) | Fairly new and only tested on a few setups
+| Position sensor | Anything | ? | Let us know if you have a good solution
 
 ### Other tools
 
 * **[MAV Trajectory Tools](https://github.com/ethz-asl/matlab_trajectory_tools):** finds the transformation aligning a pair of pose and/or position sensors. Good for finding RMS errors in an estimator or comparing to GPS.
+* **[Multi-sensor Fusion](https://github.com/ethz-asl/ethzasl_msf):** an EKF library that supports the online calibration of a wide range of different sensors with known timing offsets.
 * **[Time Autosync](https://github.com/ethz-asl/time_autosync):** a basic tool that tries to find the timing offset between a camera / depth sensor and an IMU online. Too CPU heavy for continually use, but can be a useful debugging tool.
 * **[OOMACT](https://github.com/ethz-asl/oomact):** a large multi-purpose extrinsic calibration toolbox that attempts to abstract sensors types and automatically perform tasks such as Jacobin computation. An excellent backend, used by the above hand-eye calibration.
