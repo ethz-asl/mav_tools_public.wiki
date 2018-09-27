@@ -1,5 +1,9 @@
 # Timing Calibration
-Presented first because it is often overlooked and always important. As a rule of thumb if your timestamping is off, any motion based calibration or multi-sensor fusion will give terrible results. It is also very hard to fix in software or with post processing
+Presented first because it is often overlooked and always important. As a rule of thumb if your timestamping is off, any motion based calibration or multi-sensor fusion will give terrible results. It is also very hard to fix in software or with post processing.
+
+To see some of the reasons why time calibration is improtant / difficult see [this paper](http://www.gilitschenski.org/igor/publications/201709-iros-temporal_calibration/iros17-temporal_calibration.pdf) or the [VI sensor](https://github.com/ethz-asl/mav_tools_public/wiki/Visual-Inertial-Sensors) part of the Wiki. The TLDR is that poor sensor timesync is a very common problem with most drivers just giving arrival times.
+
+When nothing but arrival times are available there will always be an unknown time offset, but we can improve the frame to frame jitter. To do this we use the [Cuckoo Time Translator Library](https://github.com/ethz-asl/cuckoo_time_translator)
 
 # Quick overview
 
