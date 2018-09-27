@@ -1,9 +1,7 @@
-# Physical components
-
-## Basic MAV elements
+# Basic MAV elements
 These include the frame, props, motors, RC-receiver, ESCs, PDB and anything else needed to make a standard multi-copter fly. We make use of standard hobbiest parts or pre-built systems.
 
-## Autopilot
+# Autopilot
 The autopilot is the heart of a standard MAV, and in our systems takes care of a range of low level tasks including:
 
 * Translating attitude and thrust commands into motor speeds
@@ -26,7 +24,7 @@ We provide interfaces for:
 
 As the Pixhawk autopilot is the only open source option above, it is the only one we recommend. In terms of physical boards, we have had good experience with the [mRo PX4](https://docs.px4.io/en/flight_controller/mro_pixhawk.html).
 
-## On-board Computing
+# On-board Computing
 To eliminate issues with latency and unreliable wireless connections, our entire flight stack runs on-board our systems. Because of this a powerful on-board computer is required. Again a variety of options are possible, depending on payload:
 * **[Intel NUC](https://www.intel.com/content/www/us/en/products/boards-kits/nuc.html)**: Our goto solution, offering i7 laptop grade computing in the smallest possible form factor. 
 * **[Nvidia TX2](https://developer.nvidia.com/embedded/buy/jetson-tx2) with [Orbitty Carrier](http://connecttech.com/product/orbitty-carrier-for-nvidia-jetson-tx2-tx1/)**: Significantly smaller than a NUC and with a CUDA enabled GPU. However, it runs a smaller ARM processor and has limited storage.
@@ -34,16 +32,16 @@ To eliminate issues with latency and unreliable wireless connections, our entire
 
 Note many other options are possible. However, most smaller boards run Arm processors and require custom Kernels that do not support many drivers and other needed libraries. From experience we have also found the Intel Compute Sticks are very sensitive to the input voltage.
 
-## Visual-Inertial Sensor
+# Visual-Inertial Sensor
 Our state estimation relies on a tightly coupled camera and IMU sensor. These can be a stand-alone sensor or make use of the Autopilot's IMU. See [The Visual-Interial](https://github.com/ethz-asl/mav_tools/wiki/Visual-Inertial-Sensors) page on this Wiki for more details.
 
-## Depth Sensing
+# Depth Sensing
 In order to build dense maps and perform collision avoidance the system must have a source of depth estimation. The best sensor will depend on the application:
 * For manipulation tasks the systems minimum range is critical, making structured light and TOF sensors ideal
 * For collision avoidance, FOV is more important than accuracy and so fish-eyed stereo cameras offer the best performance
-* For reconstruction, Accuracy and a lack of outliers is needed. Because of this if you can afford the weight 3D lidar sensors are the best choice.
+* For reconstruction, accuracy and a lack of outliers is needed. Because of this if you can afford the weight 3D lidar sensors are the best choice.
 
-## Power Distribution
+# Power Distribution
 A small but crucial part of the system. Something to keep in mind during construction is that most ESCs use active braking. This dumps energy back into the battery and can result in very significant voltage spikes (30 volts plus on a 4S system). This means even if your battery is in the right range to power your on-board computer directly it is inadvisable. For an example power system layout see [here](https://github.com/ethz-asl/mav_tools/wiki/Jay's-Power-System)
 
 # Our Goto Setup
