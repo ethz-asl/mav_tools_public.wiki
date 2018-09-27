@@ -1,5 +1,3 @@
-# Basic setup
-
 # Physical components
 
 ## Basic MAV elements
