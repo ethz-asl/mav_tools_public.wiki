@@ -1,6 +1,7 @@
 # Prerequisites
 To get up and running with our pipeline we assume you have:
 * Hardware similar to that outlined in the [Basic MAV Hardware page](https://github.com/ethz-asl/mav_tools_public/wiki/Basic-MAV-Hardware)
+* All your sensors intrinsics and extrinsics well calibrated. [See our calibration page](https://github.com/ethz-asl/mav_tools_public/wiki/Calibration)
 * Excellent timesync (mentioned on every page on the wiki, because nothing works without it)
 * Solid knowledge of C++, ROS, PX4, Sensor calibration, SLAM, MPC, and general MAV systems
 * A few hundred hours for debugging, as nothing will be plug-and-play
@@ -29,3 +30,22 @@ Other solutions:
 State estimation isn't free and delays add up. The poses given by the above estimators can be over 100ms out of date, which is more then enough to cause constructive oscillations and put your system into a wall. Luckily doubly integrating the IMU can be trusted for this scale of time. In these cases [Odom Predict](https://github.com/ethz-asl/odom_predictor) can be used to give low latancy estimates.
 
 However, sometimes the estimator doesn't provide odometry estimates, the calibration is unknown or you need to integrate in a new IMU (the skybotics VI-sensor bundles IMU messages into batches of 10, making it unsuited for low latency estimates). Here you need to go beyond prediction and do sensor fusion. The goto tool for this is [Multi-Sensor Fusion](https://github.com/ethz-asl/ethzasl_msf).
+
+# Mapping
+To build accurate 3D maps of the area surrounding area we use [Voxblox](https://github.com/ethz-asl/voxblox)
+
+**Pros**
+* Designed specifically to work for onboard MAV applications
+* No GPU requirements
+* Explicit freespace mapping and automatic ESDF generation for easy integration with planners
+* Tight ROS integration only needing a TF tree and pointcloud inputs
+* Realtime on MAV hardware, with CPU left for other tasks
+* Incremental mesh transmission with visualization in RVIZ
+
+**Cons**
+* Big blocky voxels
+* Cubic scaling with voxel size
+
+Other solutions:
+* **[Elastic Fusion](https://github.com/mp3guy/ElasticFusion):** Needs a powerful desktop to hit real-time, but a damn pretty output. Uses Surfels and so gives no direct measure of a volumes occupancy likelihood. 
+* **[Octomap
