@@ -32,6 +32,9 @@ While some work has been done towards finding optimal calibration motions, the f
 ### Data length
 The more data you collect the more accurate the calibration will be. However, as a rule of thumb you hit diminishing returns quickly and only need 1 to 2 minutes of data.
 
+### Big heavy systems
+The above motion advice is great for a handheld sensor or 3 kg MAV, but what about a half tonne ground vehicle? Unfortunately there are no easy answers. If possible place your sensors on a detachable plate that can be removed and calibrated separately. Another option is to lift the system up with a crane and rock it around while it is hanging. If this isn't possible all you can really do is try drive on uneven terrain and get the system rolling and turning as much as possible. As a rule of thumb rotation estimation can work with worse data than translation estimation, so in the extreme case it may be best to calibrate rotation automatically and than just measure translation with a tape measure.
+
 ## Quick overview
 
 | Sensor A | Sensor B | Method | Comments
