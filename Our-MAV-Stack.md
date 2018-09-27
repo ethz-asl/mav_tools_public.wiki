@@ -47,5 +47,6 @@ To build accurate 3D maps of the area surrounding area we use [Voxblox](https://
 * Cubic scaling with voxel size
 
 Other solutions:
-* **[Elastic Fusion](https://github.com/mp3guy/ElasticFusion):** Needs a powerful desktop to hit real-time, but a damn pretty output. Uses Surfels and so gives no direct measure of a volumes occupancy likelihood. 
-* **[Octomap
+* **[Volumetric Mapping](https://github.com/ethz-asl/volumetric_mapping):** A ros node wrapping [Octomap](https://octomap.github.io/) a multi-resolution 3D probabilistic map.
+* **[Elastic Fusion](https://github.com/mp3guy/ElasticFusion):** Needs a powerful desktop to hit real-time, but a damn pretty output. Uses Surfels and so gives no direct measure of a volumes occupancy likelihood. It also generates its own state estimate.
+* **[Infinitam](http://www.robots.ox.ac.uk/~victor/infinitam/):** A TSDF mapping framework that supports small voxels. Again, no notation of freespace is maintained.
