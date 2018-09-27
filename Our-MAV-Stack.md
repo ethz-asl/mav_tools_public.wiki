@@ -31,6 +31,9 @@ State estimation isn't free and delays add up. The poses given by the above esti
 
 However, sometimes the estimator doesn't provide odometry estimates, the calibration is unknown or you need to integrate in a new IMU (the skybotics VI-sensor bundles IMU messages into batches of 10, making it unsuited for low latency estimates). Here you need to go beyond prediction and do sensor fusion. The goto tool for this is [Multi-Sensor Fusion](https://github.com/ethz-asl/ethzasl_msf).
 
+# Control
+While many autopilots provide their own internal position controllers we abstract this level of control to the onboard PC. This allows the use of a more powerful model predictive control (MPC) approach given in [MAV Control RW](https://github.com/ethz-asl/mav_control_rw) which includes disturbance rejection to allow for offset free tracking in the presence of external disturbances such as wind. The approach takes in the systems odometry and desired trajecotry and outputs the desired attitude 
+
 # Mapping
 To build accurate 3D maps of the area surrounding area we use [Voxblox](https://github.com/ethz-asl/voxblox)
 
