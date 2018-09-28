@@ -32,7 +32,7 @@ State estimation isn't free and delays add up. The poses given by the above esti
 However, sometimes the estimator doesn't provide odometry estimates, the calibration is unknown or you need to integrate in a new IMU (the skybotics VI-sensor bundles IMU messages into batches of 10, making it unsuited for low latency estimates). Here you need to go beyond prediction and do sensor fusion. The goto tool for this is [Multi-Sensor Fusion](https://github.com/ethz-asl/ethzasl_msf).
 
 # Control
-While many autopilots provide their own internal position controllers we abstract this level of control to the onboard PC. This allows the use of a more powerful model predictive control (MPC) approach given in [MAV Control RW](https://github.com/ethz-asl/mav_control_rw) which includes disturbance rejection to allow for offset free tracking in the presence of external disturbances such as wind. The approach takes in the systems odometry and desired trajecotry and outputs the desired attitude 
+While many autopilots provide their own internal position controllers we abstract this level of control to the onboard PC. This allows the use of a more powerful model predictive control (MPC) approach given in [MAV Control RW](https://github.com/ethz-asl/mav_control_rw) which includes disturbance rejection to allow for offset free tracking in the presence of external disturbances such as wind. The approach takes in the systems odometry and a desired trajectory and outputs the desired attitude and thrust.
 
 # Mapping
 To build accurate 3D maps of the area surrounding area we use [Voxblox](https://github.com/ethz-asl/voxblox)
@@ -53,3 +53,6 @@ Other solutions:
 * **[Volumetric Mapping](https://github.com/ethz-asl/volumetric_mapping):** A ros node wrapping [Octomap](https://octomap.github.io/) a multi-resolution 3D probabilistic map.
 * **[Elastic Fusion](https://github.com/mp3guy/ElasticFusion):** Needs a powerful desktop to hit real-time, but a damn pretty output. Uses Surfels and so gives no direct measure of a volumes occupancy likelihood. It also generates its own state estimate.
 * **[Infinitam](http://www.robots.ox.ac.uk/~victor/infinitam/):** A TSDF mapping framework that supports small voxels. Again, no notation of freespace is maintained.
+
+# Simulation
+To verify approaches and test without fear of damaging the system we make use of the [RotorS simulator](https://github.com/ethz-asl/rotors_simulator). Note [Voxblox](https://github.com/ethz-asl/voxblox) also has a ground-truth TSDF/ESDF simulator for environments composed of simple geometric shapes.
