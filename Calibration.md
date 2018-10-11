@@ -56,6 +56,6 @@ The above motion advice is great for a handheld sensor or 3 kg MAV, but what abo
 * **[Time Autosync](https://github.com/ethz-asl/time_autosync):** a basic tool that tries to find the timing offset between a camera / depth sensor and an IMU online. Too CPU heavy for continually use, but can be a useful debugging tool.
 * **[OOMACT](https://github.com/ethz-asl/oomact):** a large multi-purpose extrinsic calibration toolbox that attempts to abstract sensors types and automatically perform tasks such as Jacobin computation. An excellent backend, used by the above hand-eye calibration.
 
-# System id
+# System Id
 
-System id is basically just fancy calibration with actuators and most of the above advice holds. For our MAVs we fit a model to their response to attitude commands using recorded attitude commands and attitude measurements. This is processed in Matlab by the scripts found in [MAV System Identification](https://github.com/ethz-asl/mav_system_identification). The model information is needed by our [Model Predictive Controller](https://github.com/ethz-asl/mav_control_rw) 
+System id is basically just fancy calibration with actuators and most of the above advice holds. For our MAVs we fit a model to their response to attitude commands using recorded attitude commands and attitude measurements. This is processed in Matlab by the scripts found in [MAV System Identification](https://github.com/ethz-asl/mav_system_identification). The model information is needed by our [Model Predictive Controller](https://github.com/ethz-asl/mav_control_rw). For more information see the [Controller Tuning page](https://github.com/ethz-asl/mav_tools_public/wiki/Controller-Tuning)
