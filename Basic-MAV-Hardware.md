@@ -53,3 +53,6 @@ We make use of:
 * [Intel NUC7I7DNBE](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/boards/nuc7i7dnbe.html)
 * [Chameleon 3 Camera](https://www.ptgrey.com/chameleon3-2)
 * [Realsense D435 Depth Sensor](https://click.intel.com/intelr-realsensetm-depth-camera-d415.html)
+
+![standard setup](https://i.imgur.com/3QFTcr3.jpg)
+Left: F450 with a Realsense D435 and Intel NuC. Right: F450 with a Chameleon 3 and Nvidia TX2.
