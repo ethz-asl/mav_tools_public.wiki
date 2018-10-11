@@ -52,4 +52,4 @@ We make use of:
 * [ADIS16448 IMU](http://www.analog.com/en/products/adis16448.html)
 * [Intel NUC7I7DNBE](https://www.intel.com/content/www/us/en/products/boards-kits/nuc/boards/nuc7i7dnbe.html)
 * [Chameleon 3 Camera](https://www.ptgrey.com/chameleon3-2)
-* [Realsense D415 Depth Sensor](https://click.intel.com/intelr-realsensetm-depth-camera-d415.html)
+* [Realsense D435 Depth Sensor](https://click.intel.com/intelr-realsensetm-depth-camera-d415.html)
