@@ -66,7 +66,9 @@ The IMU is connected directly to the micro-controller and periodically provides 
 As long as the IMU rate is much greater than the camera frame rate, its exact value does not matter too much, we typically run our systems at 200 Hz, but have had sucess with anything in the range of 50 to 1000 Hz. 
 
 ### Filtering
-Almost all IMUs have the option of performing some on chip filtering. Keep in mind that any filtering applied will add a delay. Fortuantely these delays are fairly constant for most filters and so a simple offset can be applied to the timestamp to account for them. As a rule of thumb keep the filtering fairly minimal to reduce this issue.
+Almost all IMUs have the option of performing some on chip filtering. Keep in mind that any filtering applied will add a delay. Fortuantely these delays are fairly constant for most filters and so a simple offset can be applied to the timestamp to account for them. As a rule of thumb keep the filtering fairly minimal to reduce this issue. 
+
+However, in the case of sensors mounted on rotary wing systems, some filtering is always needed. As a rule of thumb the effective noise on the IMU will jump several orders of magnitude when flying due to the vibrations induced by the motors. Always keep this in mind and provide damping between the system frame and IMU.
 
 ### Readout
 While using an interrupt based strategy for getting new IMU data is preferable, the delay caused by a polling based approach is typically not significant. 
@@ -111,13 +113,13 @@ A fairly minimal VI-sensor is shown below. It consists of
 The Pixracer is rigidly attached (tape and zip-tied) to the camera. Pin 3 of the cameras GPIO is attached to servo pin 1 on the Pixracer (both these pin choices are fairly arbitrary, with other options possible) and the grounds are connected. 
 
 ## Pixracer Firmware
-The pixracer is flashed with [our version of the PX4 firmware](https://github.com/ethz-asl/ethzasl_mav_px4). This removes all filtering from the onboard MPU6000 IMU and accounts for a small internal delay. [QGroundControl](https://docs.qgroundcontrol.com/en/getting_started/download_and_install.html) should be used to calibrate the internal IMU and setup camera triggering. The second internal IMU should then be disabled (controlled by `CAL_ACC1_EN` and `CAL_GYRO1_EN`)
+The pixracer is flashed with [our version of the PX4 firmware](https://github.com/ethz-asl/ethzasl_mav_px4). For our handheld setup we also went in and removed all the filtering in the MPU6000 driver (in this configuration delays are a smaller issue, but the IMU is too sensitive to vibrations to fly with). [QGroundControl](https://docs.qgroundcontrol.com/en/getting_started/download_and_install.html) should be used to calibrate the internal IMU and setup camera triggering. The second internal IMU should then be disabled (controlled by `CAL_ACC1_EN` and `CAL_GYRO1_EN`)
 
 ## Pixracer Driver
 IMU data and trigger information can be retrieved from the pixhawk using [MAVROS](http://wiki.ros.org/mavros). Make sure to enable timesyncing `<param name="conn/timesync_rate" value="10.0"/> <param name="conn/system_time_rate" value="1.0"/> ` (or otherwise all timing information will be thrown away and replaced with arrival times)
 
 ## Camera Driver
-Camera trigger time association is done with [our modified Flir camera driver](https://github.com/ethz-asl/flir_camera_driver) that listens for the trigger information published by MAVROS.
+Camera trigger time association is done with [our modified Flir camera driver](https://github.com/ethz-asl/flir_camera_driver) that listens for the trigger information published by MAVROS. Note, the constant offset induced by any internal delays and filtering is found by Kalibr and given as an input to this driver.
 
 ## Running ROVIO
 
@@ -138,6 +140,7 @@ Camera trigger time association is done with [our modified Flir camera driver](h
   <node name="spinnaker_camera_node" pkg="spinnaker_camera_driver" type="camera_node" clear_params="true" output="screen" >
     <param name="force_mavros_triggering" value="true" />
     <param name="image_format_y_binning" value="1"/>
+    <param name="imu_time_offset_s" value="YOUR_DELAY_FOUND_BY_KALIBR_GOES_HERE" />
     <remap from="/mavros/cam_imu_sync/cam_imu_stamp" to="/$(arg namespace)/mavros/cam_imu_sync/cam_imu_stamp"/>
   </node>
 
