@@ -110,11 +110,11 @@ All parts are attached using M2.5 bolts (though if you use enough force M3.0 als
 | ------------- |
 | ![power_module](https://user-images.githubusercontent.com/730680/47608676-a7e73400-da31-11e8-9371-c7265f94c9d9.jpg) |
 
-| Place the power module in the power box and connect (or solder as shown) to the ESC |
+| Place the power module in the power box and connect (or solder as shown) to the ESC. |
 | ------------- |
 | ![attaching_power](https://user-images.githubusercontent.com/730680/47608695-044a5380-da32-11e8-831b-ec499fc5cb24.jpg) |
 
-| Screw the Power box to the core. Then place the RC receiver, PX4 buzzer and power module in the box and find a layout where they all fit without putting strain on any of the wires |
+| Screw the Power box to the core. Then place the RC receiver, PX4 buzzer and power module in the box and find a layout where they all fit without putting strain on any of the wires. Note the XT90 connectors are held in place by a screw that presses against their top, don't do this too tight or you will block the battery from plugging in. |
 | ------------- |
 | ![power_box_fitting](https://user-images.githubusercontent.com/730680/47608724-61460980-da32-11e8-98d6-f8606f44ba7f.jpg) |
 
