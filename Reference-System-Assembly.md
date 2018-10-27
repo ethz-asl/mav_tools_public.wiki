@@ -2,6 +2,20 @@ This page gives an overview of the assembly of our current F450 based platforms.
 **This document simply presents what we have done, and should not be taken as a build guide.**
  Do not expect that everything will fit together and work without debugging. We will also not be able to provide support for any issues you encounter with these platforms (and you will encounter many issues).
 
+# Design idea
+The main motivation behind this system was to build a small easily repairable quadcopter that could be quite flexible in its sensor and computation setup. Some of the features of this design are:
+* Constructed from hobbyist and 3D printed parts.
+* The entire core including the sensor mounts is damped.
+* Front and bottom sensor mounts.
+* Onboard laptop grade computational power
+* Nominal weight of 2.5 kg (including 800g battery and sensors).
+* Flight time of around 15 minutes
+* High payload for its size. Maximum payload tested (in addition to battery, sensors, etc) has been 1.2 kg.
+
+| Our three current platforms. Top: Nduk equipped with ADIS16448 IMU, triggered Chamelon 3 camera and Nvidia TX2. Left: Loon equipped with a ADIS16448 IMU, triggered realsense r435 and Intel NuC. Right: Sheep equipped with a Skybotics IMU, GPS and Intel NuC.  |
+| ------------- |
+| ![img_20181015_145927](https://user-images.githubusercontent.com/730680/47608904-b5062200-da35-11e8-9c29-4038ac623501.jpg) |
+
 Note the images below are from a mix of four assemblies. An original one with red PLA parts, a second iteration with white parts, then two further ones with grey nylon parts. Small differences exist between part versions, however the shown assembly instructions should (hopefully) hold for the final versions of the parts in this repo.
 
 All parts are attached using M2.5 bolts (though if you use enough force M3.0 also work). While the original (red and white parts) design had metal threaded sections melted into the 3D printed plastic, we now just tap the screws directly into the plastic.
@@ -29,7 +43,7 @@ All parts are attached using M2.5 bolts (though if you use enough force M3.0 als
 ## Assembling the top frame
 
 ### Assembly steps
-| 1. Assemble each of the arms. This involves mounting the motors, attaching bullet connects, running the wires through heatshrink and zip-tying in place as shown |
+| Assemble each of the arms. This involves mounting the motors, attaching bullet connects, running the wires through heatshrink and zip-tying in place as shown |
 | ------------- |
 | ![arm_assembly](https://user-images.githubusercontent.com/730680/47608309-d530e380-da2b-11e8-93a4-ba8700fe26a2.jpg) |
 
