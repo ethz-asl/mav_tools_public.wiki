@@ -2,7 +2,9 @@ This page gives an overview of the assembly of our current F450 based platforms.
 **This document simply presents what we have done, and should not be taken as a build guide.**
  Do not expect that everything will fit together and work without debugging. We will also not be able to provide support for any issues you encounter with these platforms (and you will encounter many issues).
 
-Note the images below are from a mix of two assemblies. The original systems were first assembled using white PLA parts, after some flight tests some parts were modified and most of the parts were reprinted in grey nylon.
+Note the images below are from a mix of four assemblies. An original one with red PLA parts, a second iteration with white parts, then two further ones with grey nylon parts. Small differences exist between part versions, however the shown assembly instructions should (hopefully) hold for the final versions of the parts in this repo.
+
+All parts are attached using M2.5 bolts (though if you use enough force M3.0 also work). While the original (red and white parts) design had metal threaded sections melted into the 3D printed plastic, we now just tap the screws directly into the plastic.
 
 # Partlist
 | No.  | Description | Weight[g] |  Qt. | Purchase |
@@ -54,10 +56,6 @@ Note the images below are from a mix of two assemblies. The original systems wer
 | ------------- |
 | ![all_attached](https://user-images.githubusercontent.com/730680/47608421-ae73ac80-da2d-11e8-8dfa-b4ed6d116948.jpg) |
 
-| Solder the male XT60 connector cut from the power module to the power input of the ESC |
-| ------------- |
-| ![core_step1](images/loon_assembly/esc/finished.jpg) |
-
 ## Assembling the core
 
 |1. Attach the ESC  |
@@ -83,65 +81,39 @@ Note the images below are from a mix of two assemblies. The original systems wer
 | ------------- |
 | ![gel_dampers](https://user-images.githubusercontent.com/730680/47608471-9bada780-da2e-11e8-8fd0-d85cfab3dc62.jpg) |
 
-
-
-## Assembling the Receiver Module
-| 1. Fix the buzzer on the housing |
+## Assembling the Bottom Plate
+| Screw the damper holding plates and hip joints into the bottom plate. Note the top and bottom 3D printed pieces screw together |
 | ------------- |
-| ![module_step1](images/loon_assembly/module/step1.jpg) |
+| ![bottom_plate_bottom](https://user-images.githubusercontent.com/730680/47608562-d6640f80-da2f-11e8-923b-03afb89becd6.jpg) |
+| ![bottom_plate_top](https://user-images.githubusercontent.com/730680/47608574-f72c6500-da2f-11e8-9ae0-9f9eac6b64e4.jpg) |
 
-| 2. Fix the arm switch to the housing |
+| The above design uses a custom cut 2.5mm carbon fiber bottom plate. The standard PCB can also be used, however an additional top mount for the landing gear is needed. The system will also crack this PCB on the first hard landing. |
 | ------------- |
-| ![module_step2](images/loon_assembly/module/step2.jpg) |
+| ![pcb_bottom](https://user-images.githubusercontent.com/730680/47608605-8a659a80-da30-11e8-855c-42c56af37188.jpg) |
 
-| 3. Fix the receiver and push the antennas through the slits |
+## Assembling the Power box
+| Build up the specified power module (note this one has an XT60 connector that was later removed so that the system could be soldered directly to the ESC) |
 | ------------- |
-| ![core_step1](images/loon_assembly/module/step3.jpg) |
-| ![core_step1](images/loon_assembly/module/step4.jpg) |
+| ![power_module](https://user-images.githubusercontent.com/730680/47608676-a7e73400-da31-11e8-9371-c7265f94c9d9.jpg) |
 
-| 4. Place the power circuit in to the housing. Push the XT60 connectors into the holes. |
+| Place the power module in the power box and connect (or solder as shown) to the ESC |
 | ------------- |
-| ![core_step1](images/loon_assembly/module/step5.jpg) |
+| ![attaching_power](https://user-images.githubusercontent.com/730680/47608695-044a5380-da32-11e8-831b-ec499fc5cb24.jpg) |
 
-| 5. Assemble the GPS stand to the housing lid |
+| Screw the Power box to the core. Then place the RC receiver, PX4 buzzer and power module in the box and find a layout where they all fit without putting strain on any of the wires |
 | ------------- |
-| ![core_step1](images/loon_assembly/module/step5.jpg) |
+| ![power_box_fitting](https://user-images.githubusercontent.com/730680/47608724-61460980-da32-11e8-98d6-f8606f44ba7f.jpg) |
 
+| Attach the lid. (This version is for a TX2, which is powered by the two wires sticking out the top). |
+| ------------- |
+| ![lid](https://user-images.githubusercontent.com/730680/47608743-c3067380-da32-11e8-80ce-3c2c7e2607eb.jpg) |
 
 ## Putting it all together
-| Assemble the receiver module with the core |
+
+| Sandwhich the bottom plate between the core and the battery holder and screw together. |
 | ------------- |
-| ![core_step1](images/loon_assembly/finalassembly/step0_1.jpg) |
+| ![img_20181008_140047](https://user-images.githubusercontent.com/730680/47608763-44f69c80-da33-11e8-85a7-5fb9734779cf.jpg) |
 
-| The electronics should be assemble according to [here]() |
+| Attach any front sensor and all of the PX4 wiring (power, telemetry, etc). Then attach the top half screwing the arms into place. Add a square of foam to the battery compartment to ensure the battery has a snug fit. |
 | ------------- |
-| ![core_step1](images/loon_assembly/finalassembly/step0_2.jpg) |
-
-| Prepare the top frame and core assembly |
-| ------------- |
-| ![core_step1](images/loon_assembly/finalassembly/step1.jpg) |
-| ![core_step1](images/loon_assembly/finalassembly/step2.jpg) |
-
-| Attach the top frame assembly to the core assembly. This is done by using M2.5X20 bolts  |
-| ------------- |
-| ![core_step1](images/loon_assembly/finalassembly/step2_2.jpg) |
-
-| Connect the motor leads between the motor and ESC. At this point, it is unclear which leads should connect to which. This will be changed after moving the motors. |
-| ------------- |
-| ![core_step1](images/loon_assembly/finalassembly/step2_3.jpg) |
-
-| Confirm the final assembly |
-| ------------- |
-| ![core_step1](images/loon_assembly/finalassembly/step3.jpg) |
-
-
-# Other
-These are some of the modifications that should be made on the hardware
-
-### Power System
-The power system is identical with the [Jay's power system](https://github.com/ethz-asl/mav_tools/wiki/Jay's-Power-System). The resulting circuitry looks as the picture below.
-![hotswapcircuit](images/loon_assembly/powersystem/finished.jpg)
-Fully assembled in the housing should look like the figure below
-
-The left over of the power supply can be used for hot swapping the battery by soldering a male XT90 connector.
-![hotswap_adapter](images/loon_assembly/powersystem/nuc_supply.jpg)
+| ![img_20181008_183743](https://user-images.githubusercontent.com/730680/47608795-cb12e300-da33-11e8-9092-c47dd27f7b14.jpg) |
