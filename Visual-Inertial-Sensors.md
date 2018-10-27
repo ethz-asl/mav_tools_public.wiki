@@ -104,7 +104,7 @@ The Camera-IMU calibration tool [Kalibr](https://github.com/ethz-asl/kalibr) can
 
 A fairly minimal VI-sensor is shown below. It consists of
 * [Pixracer Autopilot](https://docs.px4.io/en/flight_controller/pixracer.html): while designed for drones the autopilot provides a microcontroller and IMU in one plus comes with a ROS driver to retrieve the information.
-* [Point-grey BFS-U3-04S2M-CS](https://eu.ptgrey.com/blackfly-s-mono-04-mp-usb3-vision-sony-imx287): Machine vision camera with great low light performance. 
+* [Point-grey BFS-U3-04S2M-CS]( https://www.ptgrey.com/blackfly-s-mono-04-mp-usb3-vision-sony-imx287-2): Machine vision camera with great low light performance. 
 * [Focussafe Fisheye Lens](https://www.aliexpress.com/item/Focusafe-5Megapixel-CS-Mount-Fisheye-Lens-1-2-1-55mm-Wide-Angle-of-View-185degree-CCTV/32913271661.html?spm=a2g0s.9042311.0.0.31924c4d3DXq6y): a cheap wide FOV lens
 
 ![example sensor](https://i.imgur.com/DMIIVCH.jpg)
