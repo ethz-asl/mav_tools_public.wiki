@@ -106,7 +106,7 @@ All parts are attached using M2.5 bolts (though if you use enough force M3.0 als
 | ![pcb_bottom](https://user-images.githubusercontent.com/730680/47608605-8a659a80-da30-11e8-855c-42c56af37188.jpg) |
 
 ## Assembling the Power box
-| Build up the specified power module (note this one has an XT60 connector that was later removed so that the system could be soldered directly to the ESC) |
+| Build up the [specified power module](https://github.com/ethz-asl/mav_tools_public/wiki/Hot-swap-Power-Module) (note this one has an XT60 connector that was later removed so that the system could be soldered directly to the ESC) |
 | ------------- |
 | ![power_module](https://user-images.githubusercontent.com/730680/47608676-a7e73400-da31-11e8-9371-c7265f94c9d9.jpg) |
 
