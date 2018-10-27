@@ -8,8 +8,6 @@ The features of the power module are as follows:
 * Allows the PX4 to monitor the battery voltage and current.
 * Allows swapping batteries without losing power to the computer.
 
-![Power box](images/jay_power_system/done.JPG)
-
 ## Connectors
 The system has two connectors. 
 1. The Full MAV Connector. Everything is powered via this connector. This means that the motors may draw large currents through this connector or discharge into it during regenerative breaking. Both of these situations make it unsuitable for use with a wall power supply and so this plug should only be used with LiPo batteries.
