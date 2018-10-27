@@ -8,12 +8,12 @@ The features of the power module are as follows:
 * Allows the PX4 to monitor the battery voltage and current.
 * Allows swapping batteries without losing power to the computer.
 
-## Connectors
+# Connectors
 The system has two connectors. 
 1. The Full MAV Connector. Everything is powered via this connector. This means that the motors may draw large currents through this connector or discharge into it during regenerative breaking. Both of these situations make it unsuitable for use with a wall power supply and so this plug should only be used with LiPo batteries.
 2. The Computer only Connector. As the name implies only the computer (plus other sensors on the 12V rail) are powered via this connector. Note it bypasses the Pixhawk power converter and so the Pixhawk cannot measure the current drawn through this plug.
 
-## Dual Power and Hot Swapping
+# Dual Power and Hot Swapping
 There should be no issue with connecting both plugs simultaneously. However we recently had an issue with a commercial system that utilized a similar setup that resulted in a Lipo fire. Because of this we only plug both connectors in while swapping which one is powering the system. When both are plugged in the computer will be powered off the one with the highest voltage. A NuC power supply runs at 19V, so the system will always prefer to draw from it over 4S batteries. Note that if the computer is connected to the Pixhawk through USB, it will also not lose power. However, it will momentarily display a low voltage warning during the switch.
 
 # Parts
