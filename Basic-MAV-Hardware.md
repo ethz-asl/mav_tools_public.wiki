@@ -42,7 +42,7 @@ In order to build dense maps and perform collision avoidance the system must hav
 * For reconstruction, accuracy and a lack of outliers is needed. Because of this if you can afford the weight 3D lidar sensors are the best choice.
 
 # Power Distribution
-A small but crucial part of the system. Something to keep in mind during construction is that most ESCs use active braking. This dumps energy back into the battery and can result in very significant voltage spikes (30 volts plus on a 4S system). This means even if your battery is in the right range to power your on-board computer directly it is inadvisable. For an example power system layout see [here](https://github.com/ethz-asl/mav_tools/wiki/Jay's-Power-System)
+A small but crucial part of the system. Something to keep in mind during construction is that most ESCs use active braking. This dumps energy back into the battery and can result in very significant voltage spikes (30 volts plus on a 4S system). This means even if your battery is in the right range to power your on-board computer directly it is inadvisable. For an example power system layout see [here](https://github.com/ethz-asl/mav_tools_public/wiki/Hot-swap-Power-Module)
 
 # Our Goto Setup
 
