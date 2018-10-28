@@ -25,7 +25,7 @@ All parts are attached using M2.5 bolts (though if you use enough force M3.0 als
 | ------------- | ------------- |  ------------- |  ------------- | ------------- |
 | SFS_1	| DJI Flamewheel F450	| 282 |  1 | [Unmanned Tech](https://www.unmannedtechshop.co.uk/f450-quadcopter-frame-with-integrated-pdb/) |
 | SFS_2	| 3D printed Pixhawk / Battery Housing| 150 | | |
-| SFS_3	| Vibration Dampers	| 10 | | |
+| SFS_3	| Silicone GC5 Vibration Dampers	| 10 | | [RS](https://uk.rs-online.com/web/p/anti-vibration-pads-chips-tape/0474830/) |
 | SFS_4	| 3D printed  Intel NUC Housing	| 122| | |
 | SFS_5	| Landing Gear	| 92| 1 | [Hobbyking](https://hobbyking.com/en_us/cnc-carbon-fiber-dji-phantom-landing-gear.html) |
 | EPS_1	| Battery	| 804 | | [Hobbyking](https://hobbyking.com/en_us/multistar-high-capacity-4s-10000mah-multi-rotor-lipo-pack.html) |
