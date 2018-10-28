@@ -1,6 +1,6 @@
-The PX4 has a large number of possible settings that can be set through QGroundControl.
+The PX4 has a large number of settings that can be set through QGroundControl.
 
-Apart from the standard sensor calibration and RC parameters, we mainly leave most of the other PX4 parameters set to their defaults. There are a few exceptions to this:
+Apart from the standard parameters that are set through the GUI (sensor calibration, RC parameters and trigger line setup) a large number of other parameters can be set, we mainly leave most of these parameters set to their defaults. There are however a few exceptions to this:
 * **EKF2_MAG_TYPE** set to 0 (none). This disables all magnetometer fusion, which tends to be unreliable indoors. If left on its default it can cause the system to yaw without warning or prevent arming.
 * **PWM_RATE** set to 0 (one shot). Most ESCs support one shot so we use it.
 * **MC_DTERM_CUTOFF** set to 0 (disabled). When at the default value of 30 it causes significant oscillations when using the ADIS16448.
